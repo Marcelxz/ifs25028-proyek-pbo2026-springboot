@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:quizmaker_test;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  devtools:
+    restart:
+      enabled: false
+
+app:
+  upload-dir: target/test-uploads
+  root-username: admin
+  root-password: admin
+
+openai:
+  endpoint: ""
+  key: ""
+  model: ""
