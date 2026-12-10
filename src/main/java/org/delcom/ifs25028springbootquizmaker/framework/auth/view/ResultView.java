@@ -4,8 +4,8 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.H2;
-import com.vaadin.flow.component.html.H3;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -110,7 +110,7 @@ public class ResultView extends VerticalLayout implements HasUrlParameter<Intege
 
         Span eyebrow = new Span("Hasil kuis");
         eyebrow.addClassName("result-eyebrow");
-        H2 title = new H2(quiz.getTitle());
+        H1 title = new H1(quiz.getTitle());
         title.addClassName("result-title");
         Span message = new Span(message(score));
         message.addClassName("result-message");
@@ -184,7 +184,9 @@ public class ResultView extends VerticalLayout implements HasUrlParameter<Intege
             review.add(reviewCard(++number, question, answer));
         }
 
-        PageCard panel = new PageCard(new H3("Review jawaban"), review);
+        H2 reviewTitle = new H2("Review jawaban");
+        reviewTitle.addClassName("section-title");
+        PageCard panel = new PageCard(reviewTitle, review);
         panel.addClassName("medium");
         return panel;
     }

@@ -173,10 +173,26 @@ vaadin-select input:focus-visible {
     gap: var(--lumo-space-s);
 }
 
+.page-card h1,
 .page-card h2,
 .page-card h3 {
     margin: 0;
     overflow-wrap: anywhere;
+}
+
+/* Urutan heading semantik (h1 > h2 > h3); ukuran visual dijaga seperti semula */
+.page-card h1 {
+    font-size: var(--lumo-font-size-xxl);
+    line-height: var(--lumo-line-height-xs);
+}
+
+.page-card .section-title {
+    font-size: var(--lumo-font-size-xl);
+}
+
+.page-card .mini-title {
+    margin: var(--lumo-space-s) 0 0;
+    font-size: var(--lumo-font-size-l);
 }
 
 /* kartu tunggal (profil, layar mulai kuis) berada di tengah, bukan menempel di kiri atas */
@@ -928,6 +944,7 @@ vaadin-grid::part(empty-state) {
     max-width: 560px;
 }
 
+.start-card h1,
 .start-card h2 {
     font-size: var(--lumo-font-size-xxl);
     line-height: 1.2;
@@ -1280,6 +1297,7 @@ vaadin-grid::part(empty-state) {
     margin-bottom: var(--lumo-space-xs);
 }
 
+.auth-page .page-card h1,
 .auth-page .page-card h2 {
     text-align: center;
     font-size: var(--lumo-font-size-xxl);
@@ -1289,4 +1307,12 @@ vaadin-grid::part(empty-state) {
 .auth-switch {
     text-align: center;
     color: var(--ink-soft);
+}
+
+/* ===== Aksesibilitas: indikator koneksi Vaadin ===== */
+/* Saat online, pesan "Online" sudah tak terlihat (opacity 0) tetapi tetap ada di pohon aksesibilitas
+   dan berada di luar landmark. Disembunyikan sepenuhnya saat online; pesan offline/menyambung
+   ulang tetap tampil seperti biasa. */
+vaadin-connection-indicator:not([offline]):not([reconnecting]) .v-status-message {
+    visibility: hidden;
 }

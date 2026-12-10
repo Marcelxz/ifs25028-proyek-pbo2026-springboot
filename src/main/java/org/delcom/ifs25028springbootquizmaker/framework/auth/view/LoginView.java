@@ -6,7 +6,7 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -40,6 +40,7 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         this.authSession = authSession;
 
         setSizeFull();
+        getElement().setAttribute("role", "main"); // landmark utama halaman
         addClassName("auth-page");
         setAlignItems(Alignment.CENTER);
         setJustifyContentMode(JustifyContentMode.CENTER);
@@ -58,9 +59,10 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         progress.setVisible(false);
 
         RouterLink registerLink = new RouterLink("Daftar di sini", RegisterView.class);
-        Image logo = new Image("/img/otakon-logo.png", MainLayout.APP_NAME);
+        Image logo = BrandImage.logo(MainLayout.APP_NAME);
         logo.addClassName("auth-logo");
-        H2 slogan = new H2(MainLayout.SLOGAN);
+        logo.getElement().setAttribute("fetchpriority", "high"); // gambar terbesar (LCP)
+        H1 slogan = new H1(MainLayout.SLOGAN);
         slogan.addClassName("auth-slogan");
         Span intro = new Span("Masuk untuk membuat dan mengerjakan kuis.");
         intro.addClassName("auth-sub");

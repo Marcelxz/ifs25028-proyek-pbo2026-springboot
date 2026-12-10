@@ -8,7 +8,7 @@ import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.contextmenu.ContextMenu;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.VaadinIcon;
@@ -54,7 +54,7 @@ public class QuizView extends VerticalLayout implements BeforeEnterObserver {
     private final Select<SortOption> sort = new Select<>();
     private final Grid<Quiz> grid = new Grid<>();
     private final Span summary = new Span();
-    private final H2 greeting = new H2("Kuis Saya");
+    private final H1 greeting = new H1("Kuis Saya");
 
     private final Span totalQuizzes = new Span("0");
     private final Span totalQuestions = new Span("0");
@@ -134,7 +134,7 @@ public class QuizView extends VerticalLayout implements BeforeEnterObserver {
         Div text = new Div(greeting, subtitle);
         text.addClassName("page-header");
 
-        Image mascot = new Image("/img/otakon-mark.png", "");
+        Image mascot = BrandImage.mark("");
         mascot.getElement().setAttribute("aria-hidden", "true");
         mascot.addClassName("hero-mascot");
 

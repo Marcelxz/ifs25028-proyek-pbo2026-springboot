@@ -4,7 +4,7 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.grid.Grid;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.BeforeEnterEvent;
@@ -34,7 +34,7 @@ public class UserQuizzesView extends VerticalLayout implements HasUrlParameter<I
     private final UserUseCase userUseCase;
     private final QuizUseCase quizUseCase;
 
-    private final H2 title = new H2();
+    private final H1 title = new H1();
     private final Span note = new Span();
     private final Grid<Quiz> grid = new Grid<>();
 

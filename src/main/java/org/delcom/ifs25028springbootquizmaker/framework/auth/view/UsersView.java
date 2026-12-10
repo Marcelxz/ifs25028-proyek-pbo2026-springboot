@@ -4,7 +4,7 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.grid.Grid;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.BeforeEnterObserver;
@@ -38,7 +38,7 @@ public class UsersView extends VerticalLayout implements BeforeEnterObserver {
         }).setHeader("Aksi").setFlexGrow(0).setWidth("120px");
         GridStyles.apply(grid);
 
-        add(new PageCard(new H2("Daftar Pengguna"), grid));
+        add(new PageCard(new H1("Daftar Pengguna"), grid));
     }
 
     /** Hanya ADMIN. Pengguna biasa dialihkan ke halaman utama. */

@@ -5,7 +5,7 @@ import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.VaadinIcon;
@@ -122,7 +122,7 @@ public class QuizEditorView extends VerticalLayout implements HasUrlParameter<In
             toolbar.add(add);
         }
 
-        PageCard card = new PageCard(back, new H2(quiz.getTitle()), toolbar);
+        PageCard card = new PageCard(back, new H1(quiz.getTitle()), toolbar);
         if (!quiz.getDescription().isEmpty()) {
             card.add(new Paragraph(quiz.getDescription()));
         }

@@ -5,7 +5,7 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -41,6 +41,7 @@ public class RegisterView extends VerticalLayout implements BeforeEnterObserver 
         this.authSession = authSession;
 
         setSizeFull();
+        getElement().setAttribute("role", "main"); // landmark utama halaman
         addClassName("auth-page");
         setAlignItems(Alignment.CENTER);
         setJustifyContentMode(JustifyContentMode.CENTER);
@@ -59,13 +60,14 @@ public class RegisterView extends VerticalLayout implements BeforeEnterObserver 
         progress.setVisible(false);
 
         RouterLink loginLink = new RouterLink("Masuk", LoginView.class);
-        Image mark = new Image("/img/otakon-mark.png", MainLayout.APP_NAME);
+        Image mark = BrandImage.mark(MainLayout.APP_NAME);
         mark.addClassName("auth-mark");
+        mark.getElement().setAttribute("fetchpriority", "high"); // gambar terbesar (LCP)
         Span intro = new Span("Daftar gratis, lalu nyalakan otakmu.");
         intro.addClassName("auth-sub");
         Div switchLine = new Div(new Span("Sudah punya akun? "), loginLink);
         switchLine.addClassName("auth-switch");
-        add(new PageCard(mark, new H2("Buat akun"), intro,
+        add(new PageCard(mark, new H1("Buat akun"), intro,
                 fullName, username, password, confirmPassword, progress, registerButton, switchLine));
     }
 

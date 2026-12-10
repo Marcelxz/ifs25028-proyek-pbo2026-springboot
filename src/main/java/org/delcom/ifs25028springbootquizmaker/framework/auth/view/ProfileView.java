@@ -4,8 +4,8 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.avatar.Avatar;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.H2;
-import com.vaadin.flow.component.html.H4;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.progressbar.ProgressBar;
 import com.vaadin.flow.component.textfield.PasswordField;
@@ -67,10 +67,15 @@ public class ProfileView extends VerticalLayout implements BeforeEnterObserver {
         progress.setIndeterminate(true);
         progress.setVisible(false);
 
+        H2 photoTitle = new H2("Foto profil");
+        photoTitle.addClassName("mini-title");
+        H2 accountTitle = new H2("Data akun");
+        accountTitle.addClassName("mini-title");
+
         add(new PageCard(
-                new H2("Profil"),
-                new H4("Foto profil"), avatar, upload,
-                new H4("Data akun"), fullName, newPassword, confirmPassword, progress, saveButton));
+                new H1("Profil"),
+                photoTitle, avatar, upload,
+                accountTitle, fullName, newPassword, confirmPassword, progress, saveButton));
     }
 
     @Override

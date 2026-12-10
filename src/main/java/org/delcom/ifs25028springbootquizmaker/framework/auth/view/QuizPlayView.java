@@ -6,7 +6,7 @@ import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.checkbox.Checkbox;
 import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
@@ -124,7 +124,7 @@ public class QuizPlayView extends VerticalLayout implements HasUrlParameter<Inte
         start.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         start.setEnabled(!quiz.getQuestions().isEmpty());
 
-        PageCard card = new PageCard(new H2(quiz.getTitle()),
+        PageCard card = new PageCard(new H1(quiz.getTitle()),
                 new Span(presenter.formatQuestionCount(quiz.getQuestions().size()) + " · "
                         + presenter.formatDuration(quiz.getDurationMinutes())));
         if (quiz.getQuestions().isEmpty()) {

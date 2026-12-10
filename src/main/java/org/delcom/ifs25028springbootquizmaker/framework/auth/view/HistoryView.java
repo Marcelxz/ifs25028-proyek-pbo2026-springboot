@@ -5,9 +5,9 @@ import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.grid.Grid;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.H3;
-import com.vaadin.flow.component.html.H4;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.BeforeEnterEvent;
@@ -76,8 +76,10 @@ public class HistoryView extends VerticalLayout implements BeforeEnterObserver {
         statsQuiz.addValueChangeListener(event -> showStatistics(event.getValue()));
         statsBox.setPadding(false);
 
-        PageCard historyCard = new PageCard(new H2("Riwayat Pengerjaan"), summary, grid);
-        PageCard statsCard = new PageCard(new H3("Statistik kuis"), statsQuiz, statsBox);
+        H2 statsTitle = new H2("Statistik kuis");
+        statsTitle.addClassName("section-title");
+        PageCard historyCard = new PageCard(new H1("Riwayat Pengerjaan"), summary, grid);
+        PageCard statsCard = new PageCard(statsTitle, statsQuiz, statsBox);
         statsCard.getStyle().set("max-width", "100%");
         add(historyCard, statsCard);
     }
@@ -116,7 +118,9 @@ public class HistoryView extends VerticalLayout implements BeforeEnterObserver {
             }
             statsBox.add(new Span(stats.attemptCount() + " percobaan · rata-rata skor "
                     + presenter.formatScore(stats.averageScore())));
-            statsBox.add(new H4("Soal yang paling sering salah"));
+            H3 missedTitle = new H3("Soal yang paling sering salah");
+            missedTitle.addClassName("mini-title");
+            statsBox.add(missedTitle);
             if (stats.mostMissed().isEmpty()) {
                 statsBox.add(new Span("Belum ada soal yang dijawab salah."));
             }

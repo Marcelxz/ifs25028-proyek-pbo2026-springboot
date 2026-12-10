@@ -1,6 +1,7 @@
 package org.delcom.ifs25028springbootquizmaker.framework.view;
 
 import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.HasElement;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.applayout.DrawerToggle;
@@ -45,6 +46,8 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
         setDrawerOpened(false);
 
         navbarContent.setWidthFull();
+        // landmark halaman (aksesibilitas): navbar = banner, sidebar = navigasi, isi halaman = main
+        navbarContent.getElement().setAttribute("role", "banner");
         navbarContent.setAlignItems(FlexComponent.Alignment.CENTER);
 
         DrawerToggle toggle = new DrawerToggle();
@@ -53,9 +56,20 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
         drawerContent.setPadding(true);
         drawerContent.setSpacing(false);
         drawerContent.addClassName("drawer-content");
+        drawerContent.getElement().setAttribute("role", "navigation");
+        drawerContent.getElement().setAttribute("aria-label", "Menu utama");
 
         addToNavbar(toggle, navbarContent);
         addToDrawer(drawerContent);
+    }
+
+    /** Isi setiap halaman dijadikan landmark utama (main) agar terbaca benar oleh pembaca layar. */
+    @Override
+    public void showRouterLayoutContent(HasElement content) {
+        super.showRouterLayoutContent(content);
+        if (content != null) {
+            content.getElement().setAttribute("role", "main");
+        }
     }
 
     @Override
@@ -114,9 +128,9 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
     /** Logo + nama aplikasi; diklik menuju dashboard utama. */
     private Component brand() {
         // logo penuh di layar lebar, hanya maskot di layar sempit (diatur styles.css)
-        Image full = new Image("/img/otakon-logo.png", APP_NAME + " - " + SLOGAN);
+        Image full = BrandImage.logo(APP_NAME + " - " + SLOGAN);
         full.addClassName("brand-full");
-        Image mark = new Image("/img/otakon-mark.png", APP_NAME);
+        Image mark = BrandImage.mark(APP_NAME);
         mark.addClassName("brand-mark");
 
         RouterLink link = new RouterLink();
@@ -129,7 +143,7 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
 
     /** Penutup sidebar: maskot dan slogan. */
     private Div drawerSign() {
-        Image mark = new Image("/img/otakon-mark.png", "");
+        Image mark = BrandImage.mark("");
         mark.getElement().setAttribute("aria-hidden", "true");
         Div sign = new Div(mark, new Span(SLOGAN));
         sign.addClassName("drawer-sign");
