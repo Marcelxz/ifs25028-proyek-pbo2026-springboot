@@ -23,6 +23,7 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicReference;
 import org.delcom.ifs25028springbootquizmaker.domain.entity.AiGeneratedQuestion;
 import org.delcom.ifs25028springbootquizmaker.domain.entity.Difficulty;
 import org.delcom.ifs25028springbootquizmaker.domain.entity.QuestionType;
@@ -107,8 +108,9 @@ public class AiGenerateDialog extends Dialog {
     private final Button saveButton = new Button("Simpan sebagai kuis");
 
     private final List<DraftRow> rows = new ArrayList<>();
-    private volatile String materialName;
-    private volatile byte[] materialData;
+
+    // file materi diisi dari thread upload dan dibaca di thread UI: nama + isi diganti sekaligus
+    private final AtomicReference<PendingUpload> material = new AtomicReference<>();
 
     // data permintaan terakhir yang berhasil, dipakai saat menyimpan
     private String subjectUsed;
@@ -182,8 +184,7 @@ public class AiGenerateDialog extends Dialog {
 
     private void buildMaterialPanel() {
         Upload upload = new Upload(UploadHandler.inMemory((metadata, data) -> {
-            materialName = metadata.fileName();
-            materialData = data;
+            material.set(new PendingUpload(metadata.fileName(), data));
             getUI().ifPresent(ui -> ui.access(() -> fileInfo.setText("File dipilih: " + metadata.fileName())));
         }));
         upload.setMaxFiles(1);
@@ -192,8 +193,7 @@ public class AiGenerateDialog extends Dialog {
                 "application/vnd.openxmlformats-officedocument.presentationml.presentation");
         upload.setUploadButton(new Button("Pilih file PDF / PPTX"));
         upload.addFileRemovedListener(event -> {
-            materialName = null;
-            materialData = null;
+            material.set(null);
             fileInfo.setText("Belum ada file dipilih");
         });
 
@@ -206,9 +206,9 @@ public class AiGenerateDialog extends Dialog {
     }
 
     private void updateMode() {
-        boolean material = isMaterialMode();
-        topic.setVisible(!material);
-        materialPanel.setVisible(material);
+        boolean materialMode = isMaterialMode();
+        topic.setVisible(!materialMode);
+        materialPanel.setVisible(materialMode);
     }
 
     private void buildPreviewPanel() {
@@ -246,18 +246,18 @@ public class AiGenerateDialog extends Dialog {
             return;
         }
 
-        boolean material = isMaterialMode();
         AiCall call;
         String subject;
         String description;
         QuizSource source;
-        if (material) {
-            String fileName = materialName;
-            byte[] fileData = materialData;
-            if (fileData == null) {
+        if (isMaterialMode()) {
+            PendingUpload file = material.get();
+            if (file == null) {
                 Toast.error("Pilih file PDF atau PPTX terlebih dahulu");
                 return;
             }
+            String fileName = file.name();
+            byte[] fileData = file.data();
             call = () -> quizAiUseCase.generateFromMaterial(fileName, fileData, countValue, difficultyValue,
                     typeValue);
             subject = fileName.replaceFirst("\\.[^.]+$", "");

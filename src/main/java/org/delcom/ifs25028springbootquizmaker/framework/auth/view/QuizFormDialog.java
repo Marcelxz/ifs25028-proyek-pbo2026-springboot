@@ -15,6 +15,7 @@ import com.vaadin.flow.component.upload.Upload;
 import com.vaadin.flow.server.streams.UploadHandler;
 import java.io.ByteArrayInputStream;
 import java.util.Objects;
+import java.util.concurrent.atomic.AtomicReference;
 import org.delcom.ifs25028springbootquizmaker.adapter.storage.FileStorage;
 import org.delcom.ifs25028springbootquizmaker.domain.entity.Difficulty;
 import org.delcom.ifs25028springbootquizmaker.domain.entity.Quiz;
@@ -41,9 +42,9 @@ public class QuizFormDialog extends Dialog {
     private final ProgressBar progress = new ProgressBar();
     private final Button saveButton = new Button("Simpan");
 
-    // cover baru ditampung di memori dan baru ditulis ke disk saat Simpan ditekan
-    private volatile String pendingName;
-    private volatile byte[] pendingData;
+    // cover baru ditampung di memori dan baru ditulis ke disk saat Simpan ditekan;
+    // diisi dari thread upload dan dibaca di thread UI, jadi nama + isi diganti sekaligus
+    private final AtomicReference<PendingUpload> pendingCover = new AtomicReference<>();
 
     public QuizFormDialog(QuizUseCase quizUseCase, FileStorage fileStorage, int maxUploadMb,
                           int userId, Quiz editing, Runnable onSaved) {
@@ -69,8 +70,7 @@ public class QuizFormDialog extends Dialog {
         duration.setStepButtonsVisible(true);
 
         Upload upload = new Upload(UploadHandler.inMemory((metadata, data) -> {
-            pendingName = metadata.fileName();
-            pendingData = data;
+            pendingCover.set(new PendingUpload(metadata.fileName(), data));
             getUI().ifPresent(ui -> ui.access(() -> coverInfo.setText("Cover baru: " + metadata.fileName())));
         }));
         upload.setMaxFiles(1);
@@ -114,8 +114,9 @@ public class QuizFormDialog extends Dialog {
         String newStored = null;
         try {
             String coverPath = oldCover;
-            if (pendingData != null) {
-                newStored = fileStorage.save(pendingName, new ByteArrayInputStream(pendingData));
+            PendingUpload cover = pendingCover.get();
+            if (cover != null) {
+                newStored = fileStorage.save(cover.name(), new ByteArrayInputStream(cover.data()));
                 coverPath = newStored;
             } else if (removeCover.getValue()) {
                 coverPath = null;
