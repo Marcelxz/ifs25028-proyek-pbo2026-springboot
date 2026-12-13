@@ -104,3 +104,11 @@ replay_pid*
 
 ### Local visual verification ###
 /tools/visual-check/
+
+# Frontend Vaadin (dibuat otomatis saat build)
+node_modules/
+/package.json
+/package-lock.json
+/tsconfig.json
+/types.d.ts
+/vite.generated.ts  
