@@ -63,8 +63,10 @@ pipeline {
                     echo "=== Maven Clean Verify (Jacoco 100%) ==="
                     # verify = test + jacoco:check (instruction/branch/line/method/class = 100%)
                     # -Pproduction = Vaadin frontend production build saat package
+                    # Paksa bundle aplikasi agar vite.config.ts dan source map ikut diproses
                     # cache Maven persisten agar tidak download ulang (hindari 429 Maven Central)
                     ./mvnw -B clean verify -Pproduction \
+                        -Dvaadin.force.production.build=true \
                         -Dmaven.repo.local="$MAVEN_LOCAL_REPO"
 
                     echo "=== Build & Tests Passed ==="

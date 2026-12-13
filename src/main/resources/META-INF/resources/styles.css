@@ -8,7 +8,7 @@
 /* ===== Font (disimpan lokal, tidak perlu internet) ===== */
 @font-face {
     font-family: "Fredoka";
-    src: url("/fonts/fredoka-latin-wght-normal.woff2") format("woff2");
+    src: url("/fonts/fredoka-latin-wght-normal.woff2?v=1") format("woff2");
     font-weight: 300 700;
     font-style: normal;
     font-display: swap;
@@ -16,7 +16,7 @@
 
 @font-face {
     font-family: "Figtree";
-    src: url("/fonts/figtree-latin-wght-normal.woff2") format("woff2");
+    src: url("/fonts/figtree-latin-wght-normal.woff2?v=1") format("woff2");
     font-weight: 300 900;
     font-style: normal;
     font-display: swap;

@@ -8,8 +8,9 @@ import com.vaadin.flow.component.html.Image;
  */
 public final class BrandImage {
 
-    public static final String MARK_SRC = "/img/otakon-mark.webp";
-    public static final String LOGO_SRC = "/img/otakon-logo.webp";
+    public static final String MARK_SRC = "/img/otakon-mark.webp?v=1";
+    public static final String MARK_SRCSET = "/img/otakon-mark-small.webp?v=1 1x, " + MARK_SRC + " 2x";
+    public static final String LOGO_SRC = "/img/otakon-logo.webp?v=1";
 
     private static final int MARK_WIDTH = 213;
     private static final int MARK_HEIGHT = 192;
@@ -21,7 +22,9 @@ public final class BrandImage {
 
     /** Maskot awan. */
     public static Image mark(String alt) {
-        return create(MARK_SRC, alt, MARK_WIDTH, MARK_HEIGHT);
+        Image image = create(MARK_SRC, alt, MARK_WIDTH, MARK_HEIGHT);
+        image.getElement().setAttribute("srcset", MARK_SRCSET);
+        return image;
     }
 
     /** Logo penuh (maskot + tulisan OtakOn). */

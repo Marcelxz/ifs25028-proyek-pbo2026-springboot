@@ -37,9 +37,18 @@ public class App implements AppShellConfigurator {
         // Performa: gambar terbesar di halaman masuk/daftar dimuat paralel dengan JavaScript,
         // bukan menunggu JavaScript selesai menggambar halaman (memperbaiki LCP).
         String path = settings.getRequest() == null ? null : settings.getRequest().getPathInfo();
-        String lcpImage = path != null && path.startsWith("/register") ? BrandImage.MARK_SRC : BrandImage.LOGO_SRC;
+        boolean registrationPage = path != null && path.startsWith("/register");
+        String lcpImage = registrationPage ? BrandImage.MARK_SRC : BrandImage.LOGO_SRC;
+        Map<String, String> imagePreloadAttributes = registrationPage
+                ? Map.of("rel", "preload", "as", "image", "type", "image/webp", "fetchpriority", "high",
+                        "imagesrcset", BrandImage.MARK_SRCSET)
+                : Map.of("rel", "preload", "as", "image", "type", "image/webp", "fetchpriority", "high");
         settings.addLink(Inline.Position.PREPEND, lcpImage,
-                Map.of("rel", "preload", "as", "image", "type", "image/webp", "fetchpriority", "high"));
+                imagePreloadAttributes);
+        settings.addLink(Inline.Position.PREPEND, "/fonts/fredoka-latin-wght-normal.woff2?v=1",
+                Map.of("rel", "preload", "as", "font", "type", "font/woff2", "crossorigin", "anonymous"));
+        settings.addLink(Inline.Position.PREPEND, "/fonts/figtree-latin-wght-normal.woff2?v=1",
+                Map.of("rel", "preload", "as", "font", "type", "font/woff2", "crossorigin", "anonymous"));
     }
 
     public static void main(String[] args) throws Exception {
