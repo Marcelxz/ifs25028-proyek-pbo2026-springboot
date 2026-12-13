@@ -20,8 +20,6 @@ class StaticAssetCacheFilterTest {
         List<String> paths = List.of(
                 "/VAADIN/build/generated-flow-imports-AbCd1234.js",
                 "/lumo/lumo.css?v-c=1234",
-                "/fonts/figtree-latin-wght-normal.woff2?v=1",
-                "/img/otakon-mark.webp?v=1",
                 "/styles.css?v-c=1234");
 
         for (String path : paths) {
@@ -29,6 +27,20 @@ class StaticAssetCacheFilterTest {
 
             assertEquals("public, max-age=31536000, immutable",
                     response.getHeader("Cache-Control"), path);
+        }
+    }
+
+    @Test
+    void cachesFontsImagesAndIconsForSevenDays() throws Exception {
+        List<String> paths = List.of(
+                "/fonts/figtree-latin-wght-normal.woff2?v=1",
+                "/img/otakon-mark.webp?v=1",
+                "/icons/icon-192.png?v=3");
+
+        for (String path : paths) {
+            MockHttpServletResponse response = filter(path);
+
+            assertEquals("public, max-age=604800", response.getHeader("Cache-Control"), path);
         }
     }
 
@@ -48,6 +60,17 @@ class StaticAssetCacheFilterTest {
 
         assertEquals("public, max-age=31536000, immutable",
                 response.getHeader("Cache-Control"));
+    }
+
+    @Test
+    void keepsSevenDayCachePolicyWhenDownstreamChangesCacheControl() throws Exception {
+        MockHttpServletResponse response = filter(
+                "/fonts/figtree-latin-wght-normal.woff2",
+                (request, downstreamResponse) ->
+                        ((HttpServletResponse) downstreamResponse)
+                                .setHeader("Cache-Control", "max-age=3600"));
+
+        assertEquals("public, max-age=604800", response.getHeader("Cache-Control"));
     }
 
     @Test

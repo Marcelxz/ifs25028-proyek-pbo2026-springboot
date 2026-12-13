@@ -13,30 +13,37 @@ import org.springframework.web.filter.OncePerRequestFilter;
 @Component
 public final class StaticAssetCacheFilter extends OncePerRequestFilter {
 
-    private static final String CACHE_CONTROL = "public, max-age=31536000, immutable";
+    private static final String LONG_CACHE_CONTROL = "public, max-age=31536000, immutable";
+    private static final String STATIC_ASSET_CACHE_CONTROL = "public, max-age=604800";
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
                                     FilterChain filterChain) throws ServletException, IOException {
         String path = request.getRequestURI().substring(request.getContextPath().length());
-        if (isCacheable(path)) {
-            response = new StaticAssetCacheResponse(response);
+        String cacheControl = cacheControlFor(path);
+        if (cacheControl != null) {
+            response = new StaticAssetCacheResponse(response, cacheControl);
         }
         filterChain.doFilter(request, response);
     }
 
-    private static boolean isCacheable(String path) {
-        return path.startsWith("/VAADIN/build/")
-                || path.startsWith("/lumo/")
-                || path.startsWith("/fonts/")
-                || path.startsWith("/img/")
-                || path.equals("/styles.css");
+    private static String cacheControlFor(String path) {
+        if (path.startsWith("/fonts/") || path.startsWith("/img/") || path.startsWith("/icons/")) {
+            return STATIC_ASSET_CACHE_CONTROL;
+        }
+        if (path.startsWith("/VAADIN/build/") || path.startsWith("/lumo/") || path.equals("/styles.css")) {
+            return LONG_CACHE_CONTROL;
+        }
+        return null;
     }
 
     private static final class StaticAssetCacheResponse extends HttpServletResponseWrapper {
 
-        private StaticAssetCacheResponse(HttpServletResponse response) {
+        private final String cacheControl;
+
+        private StaticAssetCacheResponse(HttpServletResponse response, String cacheControl) {
             super(response);
+            this.cacheControl = cacheControl;
             applyCacheControl();
         }
 
@@ -86,7 +93,7 @@ public final class StaticAssetCacheFilter extends OncePerRequestFilter {
             int status = getStatus();
             super.setHeader(HttpHeaders.CACHE_CONTROL,
                     status >= HttpServletResponse.SC_OK && status < HttpServletResponse.SC_MULTIPLE_CHOICES
-                            ? CACHE_CONTROL
+                            ? cacheControl
                             : null);
         }
     }
