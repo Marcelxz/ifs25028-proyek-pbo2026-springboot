@@ -27,6 +27,7 @@ node_modules/
 node/
 pnpm-lock.yaml
 .pnpm-store/
+src/main/bundles/
 src/main/frontend/generated/
 src/main/frontend/index.html
 vite.generated.ts
@@ -100,3 +101,6 @@ hs_err_pid*
 replay_pid*
 *.class
 .attach_pid*
+
+### Local visual verification ###
+/tools/visual-check/

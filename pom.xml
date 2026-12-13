@@ -217,6 +217,10 @@
                                 </goals>
                             </execution>
                         </executions>
+                        <configuration>
+                            <!-- The precompiled bundle skips Vite, so it cannot contain source maps. -->
+                            <forceProductionBuild>true</forceProductionBuild>
+                        </configuration>
                     </plugin>
                 </plugins>
             </build>
