@@ -49,6 +49,7 @@ public class HistoryView extends VerticalLayout implements BeforeEnterObserver {
 
     public HistoryView(AuthSession authSession, QuizUseCase quizUseCase, AttemptUseCase attemptUseCase,
                        QuizPresenter presenter) {
+        getElement().setAttribute("role", "main");
         this.authSession = authSession;
         this.quizUseCase = quizUseCase;
         this.attemptUseCase = attemptUseCase;

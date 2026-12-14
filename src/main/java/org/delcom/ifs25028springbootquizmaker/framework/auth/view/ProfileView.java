@@ -46,6 +46,7 @@ public class ProfileView extends VerticalLayout implements BeforeEnterObserver {
 
     public ProfileView(AuthSession authSession, UserUseCase userUseCase, FileStorage fileStorage,
                        @Value("${app.max-upload-mb}") int maxUploadMb) {
+        getElement().setAttribute("role", "main");
         this.authSession = authSession;
         this.userUseCase = userUseCase;
         this.fileStorage = fileStorage;

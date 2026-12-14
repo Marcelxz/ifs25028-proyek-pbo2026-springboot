@@ -47,6 +47,7 @@ public class ResultView extends VerticalLayout implements HasUrlParameter<Intege
 
     public ResultView(AuthSession authSession, QuizUseCase quizUseCase, AttemptUseCase attemptUseCase,
                       QuizPresenter presenter) {
+        getElement().setAttribute("role", "main");
         this.authSession = authSession;
         this.quizUseCase = quizUseCase;
         this.attemptUseCase = attemptUseCase;

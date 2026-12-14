@@ -67,6 +67,7 @@ public class QuizView extends VerticalLayout implements BeforeEnterObserver {
     public QuizView(AuthSession authSession, QuizUseCase quizUseCase, QuizAiUseCase quizAiUseCase,
                     QuizPresenter presenter, FileStorage fileStorage,
                     @Value("${app.max-upload-mb}") int maxUploadMb) {
+        getElement().setAttribute("role", "main");
         this.authSession = authSession;
         this.quizUseCase = quizUseCase;
         this.quizAiUseCase = quizAiUseCase;

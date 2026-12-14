@@ -23,6 +23,7 @@ public class UsersView extends VerticalLayout implements BeforeEnterObserver {
     private final Grid<User> grid = new Grid<>();
 
     public UsersView(AuthSession authSession, UserUseCase userUseCase) {
+        getElement().setAttribute("role", "main");
         this.authSession = authSession;
         this.userUseCase = userUseCase;
 

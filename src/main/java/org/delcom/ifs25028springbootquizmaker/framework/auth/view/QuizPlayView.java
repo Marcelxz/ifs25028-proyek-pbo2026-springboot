@@ -72,6 +72,7 @@ public class QuizPlayView extends VerticalLayout implements HasUrlParameter<Inte
 
     public QuizPlayView(AuthSession authSession, QuizUseCase quizUseCase, AttemptUseCase attemptUseCase,
                         QuizPresenter presenter, Clock clock) {
+        getElement().setAttribute("role", "main");
         this.authSession = authSession;
         this.quizUseCase = quizUseCase;
         this.attemptUseCase = attemptUseCase;

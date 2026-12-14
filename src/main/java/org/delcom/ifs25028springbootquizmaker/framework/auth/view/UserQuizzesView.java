@@ -42,6 +42,7 @@ public class UserQuizzesView extends VerticalLayout implements HasUrlParameter<I
 
     public UserQuizzesView(AuthSession authSession, UserUseCase userUseCase, QuizUseCase quizUseCase,
                            QuizPresenter presenter) {
+        getElement().setAttribute("role", "main");
         this.authSession = authSession;
         this.userUseCase = userUseCase;
         this.quizUseCase = quizUseCase;
