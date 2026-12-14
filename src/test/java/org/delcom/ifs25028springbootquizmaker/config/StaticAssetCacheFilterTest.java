@@ -16,24 +16,28 @@ class StaticAssetCacheFilterTest {
     private final StaticAssetCacheFilter filter = new StaticAssetCacheFilter();
 
     @Test
-    void cachesStaticAssetsForTheirConfiguredDurations() throws Exception {
-        List<String> longLivedPaths = List.of(
+    void cachesVersionedStaticAssetsForOneYear() throws Exception {
+        List<String> paths = List.of(
                 "/VAADIN/build/generated-flow-imports-AbCd1234.js",
                 "/lumo/lumo.css?v-c=1234",
                 "/styles.css?v-c=1234");
 
-        for (String path : longLivedPaths) {
+        for (String path : paths) {
             MockHttpServletResponse response = filter(path);
 
             assertEquals("public, max-age=31536000, immutable",
                     response.getHeader("Cache-Control"), path);
         }
-        List<String> sevenDayPaths = List.of(
+    }
+
+    @Test
+    void cachesFontsImagesAndIconsForSevenDays() throws Exception {
+        List<String> paths = List.of(
                 "/fonts/figtree-latin-wght-normal.woff2?v=1",
                 "/img/otakon-mark.webp?v=1",
                 "/icons/icon-192.png?v=3");
 
-        for (String path : sevenDayPaths) {
+        for (String path : paths) {
             MockHttpServletResponse response = filter(path);
 
             assertEquals("public, max-age=604800", response.getHeader("Cache-Control"), path);
@@ -56,14 +60,17 @@ class StaticAssetCacheFilterTest {
 
         assertEquals("public, max-age=31536000, immutable",
                 response.getHeader("Cache-Control"));
-        MockHttpServletResponse shortCacheResponse = filter(
+    }
+
+    @Test
+    void keepsSevenDayCachePolicyWhenDownstreamChangesCacheControl() throws Exception {
+        MockHttpServletResponse response = filter(
                 "/fonts/figtree-latin-wght-normal.woff2",
                 (request, downstreamResponse) ->
                         ((HttpServletResponse) downstreamResponse)
                                 .setHeader("Cache-Control", "max-age=3600"));
 
-        assertEquals("public, max-age=604800",
-                shortCacheResponse.getHeader("Cache-Control"));
+        assertEquals("public, max-age=604800", response.getHeader("Cache-Control"));
     }
 
     @Test
