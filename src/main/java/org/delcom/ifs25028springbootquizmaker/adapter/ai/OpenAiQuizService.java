@@ -58,18 +58,17 @@ public class OpenAiQuizService implements IQuizAiService {
                     "AI belum dikonfigurasi. Isi OPENAI_ENDPOINT, OPENAI_KEY, dan OPENAI_MODEL di file .env");
         }
         String body = Json.write(buildBody(request));
-        for (int attempt = 1; ; attempt++) {
+        AiResponseException formatError = null;
+        for (int attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
             AiHttpResponse response = httpClient.post(chatUrl, apiKey, body);
             checkStatus(response.status());
             try {
                 return parseQuestions(request, contentOf(response.body()));
             } catch (AiResponseException e) {
-                if (attempt >= MAX_ATTEMPTS) {
-                    throw e; // sudah dicoba ulang, format tetap salah
-                }
-                // format salah: coba lagi
+                formatError = e; // format salah: coba lagi satu kali
             }
         }
+        throw formatError;
     }
 
     // ---------- permintaan ----------
