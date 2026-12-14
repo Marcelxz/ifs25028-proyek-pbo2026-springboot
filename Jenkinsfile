@@ -75,7 +75,7 @@ pipeline {
                         exit 1
                     fi
                     if ! jar tf "$APP_JAR" | grep -Eq \
-                        'META-INF/VAADIN/webapp/VAADIN/build/generated-flow-imports-[^/]+[.]js[.]map$'; then
+                        'META-INF/VAADIN/webapp/VAADIN/build/generated-flow-imports-[^/]+\.js\.map$'; then
                         echo "ERROR: Production JAR tidak berisi source map Vaadin"
                         exit 1
                     fi
