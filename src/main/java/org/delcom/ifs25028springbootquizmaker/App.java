@@ -4,21 +4,16 @@ import com.vaadin.flow.component.dependency.StyleSheet;
 import com.vaadin.flow.component.page.Inline;
 import com.vaadin.flow.component.page.AppShellConfigurator;
 import com.vaadin.flow.server.AppShellSettings;
-import com.vaadin.flow.server.LoadDependenciesOnStartup;
 import com.vaadin.flow.server.PWA;
 import com.vaadin.flow.theme.lumo.Lumo;
 import java.util.Map;
 import org.delcom.ifs25028springbootquizmaker.framework.view.BrandImage;
-import org.delcom.ifs25028springbootquizmaker.framework.view.LoginView;
-import org.delcom.ifs25028springbootquizmaker.framework.view.RegisterView;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
 @StyleSheet(Lumo.STYLESHEET)
 @StyleSheet("styles.css")
-// Hanya komponen halaman masuk/daftar yang dimuat di awal; view lain dimuat saat dibuka
-@LoadDependenciesOnStartup({LoginView.class, RegisterView.class})
 @PWA(name = "OtakOn - Nyalakan Otakmu!", shortName = "OtakOn", iconPath = "icons/icon.png",
      backgroundColor = "#F5F1FF", themeColor = "#6A3DF0")
 public class App implements AppShellConfigurator {

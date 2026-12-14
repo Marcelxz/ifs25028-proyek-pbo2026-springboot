@@ -210,10 +210,6 @@
                         <groupId>com.vaadin</groupId>
                         <artifactId>vaadin-maven-plugin</artifactId>
                         <version>${vaadin.version}</version>
-                        <configuration>
-                            <!-- Bangun bundle sendiri agar lazy loading per view berlaku -->
-                            <forceProductionBuild>true</forceProductionBuild>
-                        </configuration>
                         <executions>
                             <execution>
                                 <goals>
