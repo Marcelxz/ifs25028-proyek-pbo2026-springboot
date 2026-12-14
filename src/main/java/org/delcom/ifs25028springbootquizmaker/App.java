@@ -27,6 +27,7 @@ public class App implements AppShellConfigurator {
      */
     @Override
     public void configurePage(AppShellSettings settings) {
+        settings.setPageTitle("OtakOn - Nyalakan Otakmu!");
         settings.addFavIcon("icon", "/img/favicon.svg?v=3", "any");
         settings.addFavIcon("icon", "/img/favicon.png?v=3", "64x64");
         settings.addLink("apple-touch-icon", "/icons/icon-192.png?v=3");

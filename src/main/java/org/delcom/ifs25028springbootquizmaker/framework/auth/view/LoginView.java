@@ -40,7 +40,6 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         this.authSession = authSession;
 
         setSizeFull();
-        getElement().setAttribute("role", "main"); // landmark utama halaman
         addClassName("auth-page");
         setAlignItems(Alignment.CENTER);
         setJustifyContentMode(JustifyContentMode.CENTER);

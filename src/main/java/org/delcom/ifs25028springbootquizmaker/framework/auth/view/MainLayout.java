@@ -1,7 +1,6 @@
 package org.delcom.ifs25028springbootquizmaker.framework.view;
 
 import com.vaadin.flow.component.Component;
-import com.vaadin.flow.component.HasElement;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.applayout.DrawerToggle;
@@ -61,15 +60,6 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
 
         addToNavbar(toggle, navbarContent);
         addToDrawer(drawerContent);
-    }
-
-    /** Isi setiap halaman dijadikan landmark utama (main) agar terbaca benar oleh pembaca layar. */
-    @Override
-    public void showRouterLayoutContent(HasElement content) {
-        super.showRouterLayoutContent(content);
-        if (content != null) {
-            content.getElement().setAttribute("role", "main");
-        }
     }
 
     @Override
