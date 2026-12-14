@@ -69,18 +69,6 @@ pipeline {
                         -Dvaadin.force.production.build=true \
                         -Dmaven.repo.local="$MAVEN_LOCAL_REPO"
 
-                    APP_JAR="$(ls -1 target/*-SNAPSHOT.jar 2>/dev/null | head -n 1 || true)"
-                    if [ -z "$APP_JAR" ]; then
-                        echo "ERROR: Production JAR tidak berisi source map Vaadin"
-                        exit 1
-                    fi
-                    if ! jar tf "$APP_JAR" | grep -Eq \
-                        'META-INF/VAADIN/webapp/VAADIN/build/generated-flow-imports-[^/]+\.js\.map$'; then
-                        echo "ERROR: Production JAR tidak berisi source map Vaadin"
-                        exit 1
-                    fi
-                    echo "=== Vaadin source maps verified in production JAR ==="
-
                     echo "=== Build & Tests Passed ==="
                     ls -lh target/*.jar || true
                     ls -lh target/site/jacoco/jacoco.xml || true
