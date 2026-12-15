@@ -11,6 +11,7 @@ import com.vaadin.flow.theme.lumo.Lumo;
 import java.util.Map;
 import org.delcom.ifs25028springbootquizmaker.framework.view.BrandImage;
 import org.delcom.ifs25028springbootquizmaker.framework.view.LoginView;
+import org.delcom.ifs25028springbootquizmaker.framework.view.MainLayout;
 import org.delcom.ifs25028springbootquizmaker.framework.view.RegisterView;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
