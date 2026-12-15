@@ -1,10 +1,11 @@
-import type { UserConfigFn } from 'vite';
-import { overrideVaadinConfig } from './vite.generated.ts';
+import { UserConfigFn } from 'vite';
+import { overrideVaadinConfig } from './vite.generated';
 
-const customConfig: UserConfigFn = () => ({
+const customConfig: UserConfigFn = (env) => ({
   build: {
-    sourcemap: true
-  }
+    // Menyertakan source map pada build production (audit Lighthouse "valid-source-maps")
+    sourcemap: true,
+  },
 });
 
 export default overrideVaadinConfig(customConfig);

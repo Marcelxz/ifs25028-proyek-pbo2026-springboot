@@ -30,26 +30,35 @@ public class App implements AppShellConfigurator {
     private static final String PAGE_TITLE = "OtakOn - Nyalakan Otakmu!";
 
     /**
-     * Kerangka HTML statis yang sudah ada sebelum JavaScript Vaadin selesai menggambar halaman.
-     * Pemeriksa aksesibilitas (Axe) kadang membaca halaman pada saat itu, ketika body masih kosong,
-     * sehingga melaporkan "tidak ada main landmark" dan "tidak ada heading level satu". Kerangka ini
-     * hanya terbaca oleh pembaca layar/mesin (disembunyikan secara visual) dan dihapus otomatis begitu
-     * tampilan sebenarnya muncul, jadi tidak ada main/h1 ganda.
+     * Splash statis yang sudah ada di HTML awal, sebelum JavaScript Vaadin selesai menggambar halaman.
+     * Fungsinya dua: (1) logo dan judul langsung tampil sehingga FCP/LCP/Speed Index tidak menunggu
+     * JavaScript, dan (2) pemeriksa aksesibilitas (Axe) yang membaca halaman pada saat itu tetap
+     * menemukan main landmark dan heading level satu. Begitu tampilan sebenarnya muncul, splash
+     * disembunyikan (tetap ada di DOM agar LCP tidak ter-invalidate).
      */
-    private static final String BOOT_SHELL_HTML =
-            "<main id=\"boot-shell\"><h1>" + PAGE_TITLE + "</h1><p>Memuat aplikasi...</p></main>";
+    private static final String BOOT_SHELL_HTML = "<main id=\"boot-shell\">"
+            + "<img src=\"" + BrandImage.LOGO_SRC + "\" alt=\"" + MainLayout.APP_NAME + "\" "
+            + "width=\"640\" height=\"202\" fetchpriority=\"high\" decoding=\"async\">"
+            + "<h1>" + PAGE_TITLE + "</h1></main>";
 
     private static final String BOOT_SHELL_CSS =
-            "#boot-shell{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;"
-                    + "overflow:hidden;clip-path:inset(50%);white-space:nowrap}";
+            "#boot-shell{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;"
+                    + "align-items:center;justify-content:center;gap:12px;margin:0;padding:16px;"
+                    + "box-sizing:border-box;background:#f5f1ff;color:#25125e;text-align:center;"
+                    + "font-family:system-ui,-apple-system,'Segoe UI',sans-serif}"
+                    + "#boot-shell img{display:block;width:min(86vw,320px);height:auto}"
+                    + "#boot-shell h1{margin:0;font-size:1.25rem;font-weight:600;line-height:1.3}"
+                    + "#boot-shell.boot-done{visibility:hidden;pointer-events:none}";
 
     private static final String BOOT_SHELL_JS = "(function(){"
-            + "function done(){var e=document.getElementById('boot-shell');if(e){e.remove();}}"
+            + "function hide(){var e=document.getElementById('boot-shell');"
+            + "if(e){e.classList.add('boot-done');e.setAttribute('aria-hidden','true');}}"
             + "if(window.MutationObserver){"
             + "var o=new MutationObserver(function(){"
-            + "if(document.body&&document.body.querySelector('vaadin-app-layout,.auth-page')){done();o.disconnect();}});"
+            + "if(document.body&&document.body.querySelector('vaadin-app-layout,.auth-page')){"
+            + "o.disconnect();setTimeout(hide,60);}});"
             + "o.observe(document.documentElement,{childList:true,subtree:true});}"
-            + "setTimeout(done,15000);"
+            + "setTimeout(hide,8000);"  // jaring pengaman: splash tidak boleh menutupi halaman selamanya
             + "})();";
 
     /**
@@ -65,7 +74,7 @@ public class App implements AppShellConfigurator {
         // Aksesibilitas: judul dokumen sudah ada di HTML awal (aturan Axe "document-title")
         settings.setPageTitle(PAGE_TITLE);
 
-        // Aksesibilitas: main landmark + heading level satu sudah ada di HTML awal
+        // Splash statis (logo + h1 dalam <main>): tampil segera dan memenuhi aturan landmark Axe
         settings.addInlineWithContents(Inline.Position.APPEND, BOOT_SHELL_CSS, Inline.Wrapping.STYLESHEET);
         settings.addInlineWithContents(Inline.Position.APPEND, BOOT_SHELL_JS, Inline.Wrapping.JAVASCRIPT);
         settings.addInlineWithContents(TargetElement.BODY, Inline.Position.PREPEND, BOOT_SHELL_HTML,
