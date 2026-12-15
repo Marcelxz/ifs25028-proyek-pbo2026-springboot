@@ -17,7 +17,7 @@ server:
   port: ${APP_PORT:${PORT:8080}}
   compression:
     enabled: true
-    mime-types: text/html,text/css,application/javascript,text/javascript,application/json
+    mime-types: text/html,text/css,application/javascript,text/javascript,application/json,image/svg+xml,text/plain
     min-response-size: 1024
   servlet:
     session:
