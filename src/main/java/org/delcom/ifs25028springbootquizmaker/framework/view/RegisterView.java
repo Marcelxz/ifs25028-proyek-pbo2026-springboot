@@ -31,7 +31,7 @@ public class RegisterView extends VerticalLayout implements BeforeEnterObserver 
 
     private final TextField fullName = new TextField("Nama lengkap");
     private final TextField username = new TextField("Username");
-    private final PasswordField password = new PasswordField("Password (minimal 6 karakter)");
+    private final PasswordField password = new PasswordField("Password (minimal 8 karakter)");
     private final PasswordField confirmPassword = new PasswordField("Ulangi password");
     private final Button registerButton = new Button("Daftar");
     private final ProgressBar progress = new ProgressBar();

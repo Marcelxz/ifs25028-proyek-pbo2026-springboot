@@ -19,4 +19,11 @@ class ValidationTest {
         assertThrows(ValidationException.class, () -> Validation.requireText("abcdef", "Judul", 5));
         assertEquals("abc", Validation.requireText("  abc ", "Judul", 5));
     }
+
+    @Test
+    void requirePasswordNeedsAtLeastEightCharacters() throws Exception {
+        assertThrows(ValidationException.class, () -> Validation.requirePassword(null));
+        assertThrows(ValidationException.class, () -> Validation.requirePassword("1234567"));
+        Validation.requirePassword("12345678");
+    }
 }

@@ -23,6 +23,7 @@ import org.delcom.ifs25028springbootquizmaker.usecase.AttemptUseCase;
 import org.delcom.ifs25028springbootquizmaker.usecase.AuthUseCase;
 import org.delcom.ifs25028springbootquizmaker.usecase.QuizAiUseCase;
 import org.delcom.ifs25028springbootquizmaker.usecase.QuizUseCase;
+import org.delcom.ifs25028springbootquizmaker.usecase.SeedDataUseCase;
 import org.delcom.ifs25028springbootquizmaker.usecase.UserUseCase;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationRunner;
@@ -110,6 +111,11 @@ public class AppConfig {
     }
 
     @Bean
+    public SeedDataUseCase seedDataUseCase(QuizUseCase quizUseCase) {
+        return new SeedDataUseCase(quizUseCase);
+    }
+
+    @Bean
     public QuizAiUseCase quizAiUseCase(IQuizAiService aiService, QuizUseCase quizUseCase,
                                        DocumentReader documentReader) {
         return new QuizAiUseCase(aiService, quizUseCase, documentReader);
@@ -129,12 +135,13 @@ public class AppConfig {
 
     // ---------- startup ----------
 
-    /** Membuat akun admin dari ROOT_USERNAME / ROOT_PASSWORD bila belum ada. */
+    /** Membuat akun admin dari ROOT_USERNAME / ROOT_PASSWORD bila belum ada, lalu mengisi kuis contoh. */
     @Bean
-    public ApplicationRunner seedRootAdmin(AuthUseCase authUseCase,
+    public ApplicationRunner seedRootAdmin(AuthUseCase authUseCase, SeedDataUseCase seedDataUseCase,
                                            @Value("${app.root-username}") String rootUsername,
                                            @Value("${app.root-password}") String rootPassword) {
-        return args -> authUseCase.ensureRootAdmin(rootUsername, rootPassword);
+        return args -> seedDataUseCase.seedSampleQuizzes(
+                authUseCase.ensureRootAdmin(rootUsername, rootPassword));
     }
 
     /** Melayani foto profil dan cover dari folder upload di path /uploads/**. */

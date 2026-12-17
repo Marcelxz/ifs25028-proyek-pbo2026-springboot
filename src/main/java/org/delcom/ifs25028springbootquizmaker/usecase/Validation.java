@@ -6,7 +6,7 @@ import org.delcom.ifs25028springbootquizmaker.domain.exception.ValidationExcepti
 final class Validation {
 
     static final int NO_LIMIT = Integer.MAX_VALUE;
-    static final int MIN_PASSWORD_LENGTH = 6;
+    static final int MIN_PASSWORD_LENGTH = 8;
 
     private Validation() {
     }
